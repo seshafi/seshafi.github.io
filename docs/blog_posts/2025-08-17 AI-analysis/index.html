@@ -69,6 +69,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -180,7 +209,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>It took a few minutes to process the data, after which I could access the “data dictionary”, which describes the columns of my dataset, including columns it added automatically. It also generated an overall AI report along with some more specific reports.</p>
-<p>Looking through the data dictionary, it was clear that they added several columns and edited some of my existing columns. Some of the changes made sense – for example <code>unit_cost</code> was calculated by dividing total cost by volume. Some of the changes were incorrect but understandable, like the assumption it made on the <code>defect_status</code> column that 0=not defective, 1=defective (but according to Kaggle, 0=low defect rate, 1=high defect rate). And then some of the columns they added were very questionable – <code>lost_production_units</code> was created to calculate the volume lost due to downtime, and it calculates it by multiplying volume by downtime percentage, which does not make any sense (it should be: volume/[1 – DT%]).</p>
+<p>Looking through the data dictionary, it was clear that they added several columns and edited some of my existing columns. Some of the changes made sense – for example <code>unit_cost</code> was calculated by dividing total cost by volume. Some of the changes were incorrect but understandable, like the assumption it made on the <code>defect_status</code> column that 0=not defective, 1=defective (but according to Kaggle, 0=low defect rate, 1=high defect rate). And then some of the columns they added were very questionable – <code>lost_production_units</code> represents the volume lost due to downtime, and it calculates it by multiplying volume by downtime percentage, which does not make any sense (it should be: <span class="math inline">\(\frac{\text{volume}}{1 - \text{DT\%}}\)</span>).</p>
 <p>To the developer’s credit, columns can be easily recalculated using a simple chatbot interface. Ultimately, it is making a lot of assumptions about the data without flagging where it was uncertain. This makes it difficult to trust the analysis it’s doing without checking each decision it made.</p>
 <table class="caption-top table">
 <thead>
