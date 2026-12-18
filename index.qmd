@@ -27,7 +27,7 @@ format:
 Welcome to my website. 
 
 A bit about me: 
-I'm a data scientist with the Division of Neurology at the University of British Columbia, where I work at the intersection of research support and health data analytics. I collaborate with clinicians, researchers, and institutional data teams across BC to turn complex health data into tools and insights that support research and care.
+I'm a data scientist with the Division of Neurology at the University of British Columbia, where I work at the intersection of research support and health data analytics. I collaborate with clinicians, researchers, and institutional data teams to use health data to improve neurological care in BC.
 
 I hold a UBC Master of Data Science (2025) and an Honours BSc in Integrated Science with a major in Mathematics and Statistics from McMaster University.
 
